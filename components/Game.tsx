@@ -458,61 +458,58 @@ export default function Game({ playerName, onGameOver }: GameProps) {
         )}
 
         {gameState !== "PLAYING" && gameState !== "COUNTDOWN" && gameState !== "PAUSED" && (
-          <div className="absolute inset-0 bg-black/90 backdrop-blur-xl flex flex-col items-center justify-center space-y-6 p-8 text-center animate-in zoom-in duration-500">
-            <div className="space-y-2">
-              <h2 className={`text-5xl font-black tracking-tight ${gameState === "WIN" ? "text-green-400 drop-shadow-[0_0_20px_rgba(74,222,128,0.5)]" : "text-red-500"}`}>
+          <div className="absolute inset-0 bg-black/90 backdrop-blur-xl flex flex-col items-center justify-center space-y-3 p-4 text-center animate-in zoom-in duration-500 overflow-y-auto">
+            <div className="space-y-1">
+              <h2 className={`text-3xl font-black tracking-tight ${gameState === "WIN" ? "text-green-400 drop-shadow-[0_0_15px_rgba(74,222,128,0.5)]" : "text-red-500"}`}>
                 {gameState === "WIN" ? "MISSION SUCCESS!" : "GAME MISSION FAILED"}
               </h2>
-              <p className="text-blue-200/50 uppercase tracking-[0.3em] font-bold text-xs">
-                {gameState === "WIN" ? "Congratulations" : "Try Again"}
-              </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 w-full max-w-xs">
-              <div className="bg-white/5 p-3 rounded-2xl border border-white/10">
-                <p className="text-[10px] text-white/40 uppercase font-bold">Final Score</p>
-                <p className="text-2xl font-black text-blue-300">{score}</p>
+            <div className="grid grid-cols-2 gap-3 w-full max-w-xs">
+              <div className="bg-white/5 p-2 rounded-xl border border-white/10 text-center">
+                <p className="text-[9px] text-white/40 uppercase font-bold">Score</p>
+                <p className="text-xl font-black text-blue-300">{score}</p>
               </div>
-              <div className="bg-white/5 p-3 rounded-2xl border border-white/10">
-                <p className="text-[10px] text-white/40 uppercase font-bold">Total Time</p>
-                <p className="text-2xl font-black text-white">{formatTime(time)}</p>
+              <div className="bg-white/5 p-2 rounded-xl border border-white/10 text-center">
+                <p className="text-[9px] text-white/40 uppercase font-bold">Time</p>
+                <p className="text-xl font-black text-white">{formatTime(time)}</p>
               </div>
             </div>
 
             {/* Ranking Section */}
             {gameState === "WIN" && (
-              <div className="w-full max-w-sm bg-white/5 rounded-2xl border border-white/10 p-3 space-y-2">
-                <h3 className="text-[10px] font-bold text-blue-300 uppercase tracking-widest text-center border-b border-white/10 pb-1">
+              <div className="w-full max-w-xs bg-white/5 rounded-xl border border-white/10 p-2 space-y-1.5">
+                <h3 className="text-[9px] font-bold text-blue-300 uppercase tracking-widest text-center border-b border-white/10 pb-1">
                   🏆 TOP 3
                 </h3>
                 <div className="space-y-1">
                   {rankings.length > 0 ? (
                     rankings.map((rank, index) => (
-                      <div key={index} className="flex justify-between items-center bg-white/5 px-3 py-1.5 rounded-xl">
+                      <div key={index} className="flex justify-between items-center bg-white/5 px-3 py-1 rounded-lg">
                         <div className="flex items-center gap-2">
-                          <span className={`w-4 h-4 flex items-center justify-center rounded-full text-[9px] font-bold ${
+                          <span className={`w-3.5 h-3.5 flex items-center justify-center rounded-full text-[8px] font-bold ${
                             index === 0 ? "bg-yellow-500 text-black" : 
                             index === 1 ? "bg-gray-300 text-black" : 
                             "bg-amber-600 text-black"
                           }`}>
                             {index + 1}
                           </span>
-                          <span className="text-xs font-medium text-white">{rank.name}</span>
+                          <span className="text-[11px] font-medium text-white truncate max-w-[80px]">{rank.name}</span>
                         </div>
-                        <span className="text-xs font-mono text-blue-200">{rank.finishtime}</span>
+                        <span className="text-[11px] font-mono text-blue-200">{rank.finishtime}</span>
                       </div>
                     ))
                   ) : (
-                    <p className="text-[9px] text-white/30 text-center animate-pulse py-2">Loading Rankings...</p>
+                    <p className="text-[9px] text-white/30 text-center animate-pulse py-1">Loading...</p>
                   )}
                 </div>
               </div>
             )}
 
-            <div className="flex flex-col w-full space-y-2 pt-1">
+            <div className="w-full max-w-xs pt-1">
               <button
                 onClick={() => window.location.reload()}
-                className="w-full py-3 bg-white text-blue-900 font-bold rounded-xl hover:bg-blue-50 transition-colors shadow-lg text-sm"
+                className="w-full py-2.5 bg-white text-blue-900 font-bold rounded-xl hover:bg-blue-50 transition-colors shadow-lg text-xs"
               >
                 처음 화면으로
               </button>
